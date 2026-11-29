@@ -1,3 +1,4 @@
+import std:graphics/paint as { vector_stroke }
 import "./style" as { StrokeStyle }
 
 ;; Every line cap fits inside a circle of diameter sqrt(2) times the line width.

@@ -1,3 +1,5 @@
+import std:graphics as { path_shape }
+import std:graphics/path as { close_path }
 import "./style" as { SolidStyle }
 import "./options" as { BlockStyle, ChevronStyle, TaperStyle, SwooshStyle, BentBlockStyle }
 import "./geometry" as g

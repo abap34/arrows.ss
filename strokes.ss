@@ -1,3 +1,5 @@
+import std:graphics as { path_shape }
+import std:graphics/paint as { vector_stroke }
 import "./style" as { StrokeStyle }
 import "./options" as { CurveStyle, ElbowStyle, BendStyle, ArcStyle, UTurnStyle, LoopStyle, WaveStyle, ZigZagStyle, StepStyle }
 import "./geometry" as g

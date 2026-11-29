@@ -1,3 +1,5 @@
+import std:graphics/path as { move_to, line_to, arc_to, close_path }
+
 type Direction {
   vertical: Bool = false
   reverse: Bool = false

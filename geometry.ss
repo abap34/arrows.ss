@@ -1,3 +1,4 @@
+import std:graphics/path as { move_to, line_to, quadratic_to, cubic_to }
 import "./style" as { Direction }
 
 type Point { x: Number y: Number }
