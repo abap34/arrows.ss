@@ -1,18 +1,20 @@
-import std:graphics as { path_shape }
-import std:graphics/paint as { vector_stroke }
+import std:graphics as { path }
 import "./style" as { StrokeStyle }
 import "./options" as { CurveStyle, ElbowStyle, BendStyle, ArcStyle, UTurnStyle, LoopStyle, WaveStyle, ZigZagStyle, StepStyle }
 import "./geometry" as g
 import "./markers" as markers
 
-fn draw(geometry: Path, width: Number, height: Number, style: StrokeStyle) -> PathShape
+fn draw(geometry: Path, width: Number, height: Number, style: StrokeStyle) -> Shape
   let size = min(style.head_size, min(width, height) * 0.6)
   let dimensions = g::size(width, height, style.direction)
-  return path_shape(
+  return shape(
     geometry,
     dimensions.width,
     dimensions.height,
-    vector_style(no_fill(), vector_stroke(style.color, style.width, style.cap, style.join, style.dash, style.dash_offset)),
+    with {
+      fill = no_fill()
+      stroke = Stroke { color = style.color, width = style.width, cap = style.cap, join = style.join, dash = style.dash, dash_offset = style.dash_offset }
+    },
     markers::marker(style, size, style.ends.start),
     markers::marker(style, size, style.ends.finish)
   )
@@ -23,7 +25,7 @@ fn frame(width: Number, height: Number, style: StrokeStyle) -> g::Frame
   return g::frame(width, height, padding, style.direction)
 end
 
-fn/! straight(length: Number = 180, style: StrokeStyle = StrokeStyle {}) -> PathShape
+fn/! straight(length: Number = 180, style: StrokeStyle = StrokeStyle {}) -> Shape
   let width = length
   let height = max(style.head_size, style.width) + style.width * 2 + 4
   let f = frame(width, height, style)
@@ -34,7 +36,7 @@ fn/! straight(length: Number = 180, style: StrokeStyle = StrokeStyle {}) -> Path
   return draw(geometry, width, height, style)
 end
 
-fn/! curve(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: CurveStyle = CurveStyle {}) -> PathShape
+fn/! curve(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: CurveStyle = CurveStyle {}) -> Shape
   let f = frame(width, height, style)
   let b = g::clamp(shape.bend, -0.9, 0.9)
   let peak = g::clamp(shape.peak, 0.1, 0.9)
@@ -46,7 +48,7 @@ fn/! curve(width: Number = 180, height: Number = 90, style: StrokeStyle = Stroke
   return draw(geometry, width, height, style)
 end
 
-fn/! elbow(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: ElbowStyle = ElbowStyle {}) -> PathShape
+fn/! elbow(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: ElbowStyle = ElbowStyle {}) -> Shape
   let f = frame(width, height, style)
   let turn = g::clamp(shape.turn, 0.1, 1)
   let radius = g::clamp(shape.roundness, 0, min(turn, 0.8))
@@ -59,7 +61,7 @@ fn/! elbow(width: Number = 180, height: Number = 90, style: StrokeStyle = Stroke
   return draw(geometry, width, height, style)
 end
 
-fn/! bend(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: BendStyle = BendStyle {}) -> PathShape
+fn/! bend(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: BendStyle = BendStyle {}) -> Shape
   let f = frame(width, height, style)
   let balance = g::clamp(shape.balance, 0.1, 0.9)
   let tension = g::clamp(shape.tension, 0, 1)
@@ -72,7 +74,7 @@ fn/! bend(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeS
   return draw(geometry, width, height, style)
 end
 
-fn/! arc(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: ArcStyle = ArcStyle {}) -> PathShape
+fn/! arc(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: ArcStyle = ArcStyle {}) -> Shape
   let f = frame(width, height, style)
   let gap = g::clamp(shape.gap, 0.05, 0.95)
   let geometry = path(
@@ -85,7 +87,7 @@ fn/! arc(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeSt
   return draw(geometry, width, height, style)
 end
 
-fn/! u_turn(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: UTurnStyle = UTurnStyle {}) -> PathShape
+fn/! u_turn(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: UTurnStyle = UTurnStyle {}) -> Shape
   let f = frame(width, height, style)
   let depth = g::clamp(shape.depth, 0.1, 1)
   let spread = g::clamp(shape.spread, 0.1, 1)
@@ -100,7 +102,7 @@ fn/! u_turn(width: Number = 180, height: Number = 90, style: StrokeStyle = Strok
   return draw(geometry, width, height, style)
 end
 
-fn/! loop(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: LoopStyle = LoopStyle {}) -> PathShape
+fn/! loop(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: LoopStyle = LoopStyle {}) -> Shape
   let f = frame(width, height, style)
   let size = g::clamp(shape.size, 0.1, 0.8)
   let center = g::clamp(shape.position, size * 0.5 + 0.05, 0.95 - size * 0.5)
@@ -116,7 +118,7 @@ fn/! loop(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeS
   return draw(geometry, width, height, style)
 end
 
-fn/! wave(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: WaveStyle = WaveStyle {}) -> PathShape
+fn/! wave(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: WaveStyle = WaveStyle {}) -> Shape
   let f = frame(width, height, style)
   let a = g::clamp(shape.amplitude, 0, 0.65)
   let b = g::clamp(shape.balance, 0.2, 0.8)
@@ -128,7 +130,7 @@ fn/! wave(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeS
   return draw(geometry, width, height, style)
 end
 
-fn/! zigzag(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: ZigZagStyle = ZigZagStyle {}) -> PathShape
+fn/! zigzag(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: ZigZagStyle = ZigZagStyle {}) -> Shape
   let f = frame(width, height, style)
   let a = g::clamp(shape.amplitude, 0, 0.5)
   let skew = g::clamp(shape.skew, -1, 1) * 0.08
@@ -143,7 +145,7 @@ fn/! zigzag(width: Number = 180, height: Number = 90, style: StrokeStyle = Strok
   return draw(geometry, width, height, style)
 end
 
-fn/! step(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: StepStyle = StepStyle {}) -> PathShape
+fn/! step(width: Number = 180, height: Number = 90, style: StrokeStyle = StrokeStyle {}, shape: StepStyle = StepStyle {}) -> Shape
   let f = frame(width, height, style)
   let first = g::clamp(shape.first, 0.05, 0.85)
   let second = g::clamp(shape.second, first + 0.05, 0.95)

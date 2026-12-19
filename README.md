@@ -7,7 +7,7 @@
 Run in your ss project directory:
 
 ```sh
-ss add --git https://github.com/abap34/arrows.git
+ss package add --git https://github.com/abap34/arrows.ss --tag v1.0.0
 ```
 
 ## Usage

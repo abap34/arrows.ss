@@ -1,4 +1,4 @@
-import std:graphics/path as { move_to, line_to, arc_to, close_path }
+import std:graphics as { LineCap, LineJoin, path, move_to, line_to, arc_to, close_path }
 
 type Direction {
   vertical: Bool = false
@@ -8,7 +8,7 @@ type Direction {
 const right: Direction = Direction {}
 const down: Direction = Direction { vertical = true }
 const left: Direction = Direction { reverse = true }
-const up: Direction = Direction { vertical = true reverse = true }
+const up: Direction = Direction { vertical = true, reverse = true }
 
 type Head {
   geometry: Path? = path(move_to(1, 0.5), line_to(0, 0), line_to(0, 1), close_path())
@@ -17,7 +17,7 @@ type Head {
 }
 
 const triangle: Head = Head {}
-const open: Head = Head { geometry = path(move_to(0, 0), line_to(1, 0.5), line_to(0, 1)) outline = true }
+const open: Head = Head { geometry = path(move_to(0, 0), line_to(1, 0.5), line_to(0, 1)), outline = true }
 const stealth: Head = Head { geometry = path(move_to(1, 0.5), line_to(0, 0), line_to(0.25, 0.5), line_to(0, 1), close_path()) }
 const diamond: Head = Head { geometry = path(move_to(1, 0.5), line_to(0.5, 0), line_to(0, 0.5), line_to(0.5, 1), close_path()) }
 const dot: Head = Head { geometry = path(move_to(1, 0.5), arc_to(0.5, 0.5, 0, false, true, 0, 0.5), arc_to(0.5, 0.5, 0, false, true, 1, 0.5), close_path()) }
@@ -30,7 +30,7 @@ type Ends {
 
 const tip: Ends = Ends {}
 const both: Ends = Ends { start = true }
-const tail: Ends = Ends { start = true finish = false }
+const tail: Ends = Ends { start = true, finish = false }
 const neither: Ends = Ends { finish = false }
 
 type StrokeStyle {
@@ -47,8 +47,8 @@ type StrokeStyle {
 }
 
 type SolidStyle {
-  fill: FillStyle? = none
-  stroke: VectorStrokeStyle = no_stroke()
+  fill: Fill? = none
+  stroke: Stroke = no_stroke()
   color: Color = c"#2563eb"
   direction: Direction = Direction {}
 }

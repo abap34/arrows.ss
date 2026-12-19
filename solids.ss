@@ -1,18 +1,17 @@
-import std:graphics as { path_shape }
-import std:graphics/path as { close_path }
+import std:graphics as { path, close_path }
 import "./style" as { SolidStyle }
 import "./options" as { BlockStyle, ChevronStyle, TaperStyle, SwooshStyle, BentBlockStyle }
 import "./geometry" as g
 
-fn draw(geometry: Path, width: Number, height: Number, style: SolidStyle) -> PathShape
+fn draw(geometry: Path, width: Number, height: Number, style: SolidStyle) -> Shape
   let dimensions = g::size(width, height, style.direction)
-  return path_shape(geometry,
+  return shape(geometry,
     dimensions.width,
     dimensions.height,
-    vector_style(style.fill ?? solid_fill(style.color), style.stroke))
+    with { fill = style.fill ?? solid_fill(style.color), stroke = style.stroke })
 end
 
-fn/! block(width: Number = 180, height: Number = 70, style: SolidStyle = SolidStyle {}, shape: BlockStyle = BlockStyle {}) -> PathShape
+fn/! block(width: Number = 180, height: Number = 70, style: SolidStyle = SolidStyle {}, shape: BlockStyle = BlockStyle {}) -> Shape
   let f = g::Frame { direction = style.direction }
   let head = g::clamp(shape.head, 0.05, 0.9)
   let half_shaft = g::clamp(shape.shaft, 0.04, 1) * 0.5
@@ -28,7 +27,7 @@ fn/! block(width: Number = 180, height: Number = 70, style: SolidStyle = SolidSt
   ), width, height, style)
 end
 
-fn/! double_block(width: Number = 180, height: Number = 70, style: SolidStyle = SolidStyle {}, shape: BlockStyle = BlockStyle { head = 0.26 }) -> PathShape
+fn/! double_block(width: Number = 180, height: Number = 70, style: SolidStyle = SolidStyle {}, shape: BlockStyle = BlockStyle { head = 0.26 }) -> Shape
   let f = g::Frame { direction = style.direction }
   let head = g::clamp(shape.head, 0.05, 0.45)
   let half_shaft = g::clamp(shape.shaft, 0.04, 1) * 0.5
@@ -47,7 +46,7 @@ fn/! double_block(width: Number = 180, height: Number = 70, style: SolidStyle = 
   ), width, height, style)
 end
 
-fn/! chevron(width: Number = 180, height: Number = 70, style: SolidStyle = SolidStyle {}, shape: ChevronStyle = ChevronStyle {}) -> PathShape
+fn/! chevron(width: Number = 180, height: Number = 70, style: SolidStyle = SolidStyle {}, shape: ChevronStyle = ChevronStyle {}) -> Shape
   let f = g::Frame { direction = style.direction }
   let point = g::clamp(shape.point, 0.05, 0.9)
   let notch = g::clamp(shape.notch, 0, 0.9)
@@ -62,7 +61,7 @@ fn/! chevron(width: Number = 180, height: Number = 70, style: SolidStyle = Solid
   ), width, height, style)
 end
 
-fn/! taper(width: Number = 180, height: Number = 70, style: SolidStyle = SolidStyle {}, shape: TaperStyle = TaperStyle {}) -> PathShape
+fn/! taper(width: Number = 180, height: Number = 70, style: SolidStyle = SolidStyle {}, shape: TaperStyle = TaperStyle {}) -> Shape
   let f = g::Frame { direction = style.direction }
   let head = g::clamp(shape.head, 0.05, 0.9)
   let half_shaft = g::clamp(shape.shaft, 0.04, 1) * 0.5
@@ -79,7 +78,7 @@ fn/! taper(width: Number = 180, height: Number = 70, style: SolidStyle = SolidSt
   ), width, height, style)
 end
 
-fn/! swoosh(width: Number = 180, height: Number = 70, style: SolidStyle = SolidStyle {}, shape: SwooshStyle = SwooshStyle {}) -> PathShape
+fn/! swoosh(width: Number = 180, height: Number = 70, style: SolidStyle = SolidStyle {}, shape: SwooshStyle = SwooshStyle {}) -> Shape
   let f = g::Frame { direction = style.direction }
   let head = g::clamp(shape.head, 0.05, 0.65)
   let half_shaft = g::clamp(shape.shaft, 0.04, 0.65) * 0.5
@@ -99,7 +98,7 @@ fn/! swoosh(width: Number = 180, height: Number = 70, style: SolidStyle = SolidS
   ), width, height, style)
 end
 
-fn/! bent_block(width: Number = 180, height: Number = 70, style: SolidStyle = SolidStyle {}, shape: BentBlockStyle = BentBlockStyle {}) -> PathShape
+fn/! bent_block(width: Number = 180, height: Number = 70, style: SolidStyle = SolidStyle {}, shape: BentBlockStyle = BentBlockStyle {}) -> Shape
   let f = g::Frame { direction = style.direction }
   let head = g::clamp(shape.head, 0.05, 0.6)
   let turn = g::clamp(shape.turn, 0.2, 0.45)

@@ -1,4 +1,4 @@
-import std:graphics/path as { move_to, line_to, quadratic_to, cubic_to }
+import std:graphics as { PathCommand, move_to, line_to, quadratic_to, cubic_to }
 import "./style" as { Direction }
 
 type Point { x: Number y: Number }
@@ -14,16 +14,16 @@ type Frame {
 
 fn size(width: Number, height: Number, direction: Direction) -> Size
   if direction.vertical
-    return Size { width = height height = width }
+    return Size { width = height, height = width }
   end
-  return Size { width = width height = height }
+  return Size { width = width, height = height }
 end
 
 fn rotate(x: Number, y: Number, vertical: Bool) -> Point
   if vertical
-    return Point { x = 1 - y y = x }
+    return Point { x = 1 - y, y = x }
   end
-  return Point { x = x y = y }
+  return Point { x = x, y = y }
 end
 
 fn point(f: Frame, x: Number, y: Number) -> Point
