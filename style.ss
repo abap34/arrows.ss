@@ -1,4 +1,4 @@
-import std:graphics as { LineCap, LineJoin, path, move_to, line_to, arc_to, close_path }
+import std:graphics using { LineCap, LineJoin, path, move_to, line_to, arc_to, close_path }
 
 type Direction {
   vertical: Bool = false

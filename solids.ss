@@ -1,6 +1,6 @@
-import std:graphics as { path, close_path }
-import "./style" as { SolidStyle }
-import "./options" as { BlockStyle, ChevronStyle, TaperStyle, SwooshStyle, BentBlockStyle }
+import std:graphics using { path, close_path }
+import "./style" using { SolidStyle }
+import "./options" using { BlockStyle, ChevronStyle, TaperStyle, SwooshStyle, BentBlockStyle }
 import "./geometry" as g
 
 fn draw(geometry: Path, width: Number, height: Number, style: SolidStyle) -> Shape

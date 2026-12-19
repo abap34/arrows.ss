@@ -1,5 +1,5 @@
-import std:graphics as { PathCommand, move_to, line_to, quadratic_to, cubic_to }
-import "./style" as { Direction }
+import std:graphics using { PathCommand, move_to, line_to, quadratic_to, cubic_to }
+import "./style" using { Direction }
 
 type Point { x: Number y: Number }
 type Size { width: Number height: Number }

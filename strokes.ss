@@ -1,6 +1,6 @@
-import std:graphics as { path }
-import "./style" as { StrokeStyle }
-import "./options" as { CurveStyle, ElbowStyle, BendStyle, ArcStyle, UTurnStyle, LoopStyle, WaveStyle, ZigZagStyle, StepStyle }
+import std:graphics using { path }
+import "./style" using { StrokeStyle }
+import "./options" using { CurveStyle, ElbowStyle, BendStyle, ArcStyle, UTurnStyle, LoopStyle, WaveStyle, ZigZagStyle, StepStyle }
 import "./geometry" as g
 import "./markers" as markers
 

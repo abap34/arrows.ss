@@ -1,5 +1,5 @@
-import std:graphics as { LineCap, LineJoin }
-import "./style" as { StrokeStyle }
+import std:graphics using { LineCap, LineJoin }
+import "./style" using { StrokeStyle }
 
 ;; Every line cap fits inside a circle of diameter sqrt(2) times the line width.
 const max_cap_width_ratio: Number = 1.4142135623730951
